@@ -1,0 +1,165 @@
+# Sanitized verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for the 4-fin conformal CHT heatsink standard benchmark mesh (`1,479,072` cells).
+# Redacted fields: hostname, local filesystem paths, PIDs, license server path, and internal harness markers. All mesh check/quality/zone outputs are verbatim.
+
+Transcript Start Time:  12:08:12, 28 Dec 2026
+Current Directory: "<redacted>"
+
+Build Time: Nov 29 2021 12:13:18 EST  Build Id: 10213
+Executable Path: <redacted>/ansys_inc/v221/fluent/bin/fluent
+
+-------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.      PID         Vendor
+-------------------------------------------------------------------------------
+n0*   <redacted>       1/40  Linux-64  <redacted>  Intel(R) Xeon(R) E5-2680 v2
+host  <redacted>             Linux-64  <redacted>  Intel(R) Xeon(R) E5-2680 v2
+
+MPI Option Selected: intel
+Selected system interconnect: shared-memory
+-------------------------------------------------------------------------------
+
+Cortex Process ID: <redacted>
+License Server Path: <redacted>
+
+> /file/read-case "cht_4fin_heatsink.msh"
+WARNING: Rank:0 Machine <redacted> has 76 % of RAM filled with file buffer caches.
+This can cause potential performance issues. Please use -cflush flag to flush the cache.
+
+Reading "cht_4fin_heatsink.msh"...
+
+Buffering for file scan...
+
+ 1522512 nodes, binary.
+ 1099456 polyhedra cells, zone  1.
+  379616 polyhedra cells, zone  2.
+ 3250806 polygonal interior faces, zone 32, binary.
+   31968 polygonal wall faces, zone 50, binary.
+   12586 polygonal velocity-inlet faces, zone 48, binary.
+   12586 polygonal pressure-outlet faces, zone 49, binary.
+ 1105371 polygonal interior faces, zone 33, binary.
+   20832 polygonal wall faces, zone 53, binary.
+    8138 polygonal wall faces, zone 52, binary.
+   37984 polygonal wall faces, zone 51, binary.
+
+Building...
+     mesh
+     materials,
+     interface,
+     domains,
+     zones,
+	cht_coupled_wall-shadow
+	cht_coupled_wall
+	solid_adiabatic
+	heater_base
+	interior_solid
+	coolant_outlet
+	coolant_inlet
+	channel_walls
+	interior_fluid
+	solid_domain
+	fluid_domain
+     parallel,
+Done.
+
+> /mesh/check-verbosity
+Mesh check verbosity 0: no detailed progress output, basic failure messages
+           verbosity 1: provides details about performed checks, basic failure messages
+           verbosity 2: same as 1 but with details about failures, limited to 100 messages
+           verbosity 3: same as 2 but without limit
+3
+
+> /mesh/check
+
+ Domain Extents:
+   x-coordinate: min (m) = 0.000000e+00, max (m) = 1.200000e-01
+   y-coordinate: min (m) = -3.000000e-02, max (m) = 3.000000e-02
+   z-coordinate: min (m) = -6.000000e-03, max (m) = 2.000000e-02
+ Volume statistics:
+   minimum volume (m3): 5.120000e-13
+   maximum volume (m3): 4.771728e-09
+     total volume (m3): 1.872000e-04
+ Face area statistics:
+   minimum face area (m2): 6.400000e-09
+   maximum face area (m2): 4.521923e-06
+ Checking number of nodes per cell.
+ Checking number of faces per cell.
+ Checking thread pointers.
+ Checking number of cells per face.
+ Checking face cells.
+ Checking cell connectivity.
+ Checking bridge faces.
+ Checking right-handed cells.
+ Checking face handedness.
+ Checking face node order.
+ Checking boundary face orientation.
+ Checking closed cells.
+ Checking contact points.
+ Checking element type consistency.
+ Checking boundary types.
+ Checking face pairs.
+ Checking wall distance.
+ Checking for degenerate subtets.
+ Checking node count.
+ Checking nosolve cell count.
+ Checking nosolve face count.
+ Checking face children.
+ Checking cell children.
+ Checking parent-child pointers (cell).
+ Checking parent-child pointers (face).
+ Checking angle between parent and child faces.
+ Checking junction nodes.
+ Checking thread consistency across compute nodes.
+ Checking thread layer counts.
+ Checking storage.
+Done.
+
+> /mesh/quality
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.00000e+00 cell -1 on zone -1 (ID: 0 on partition: 0) at location (1.89538e-315, 8.15782e-317, 6.94221e-310)
+
+Maximum Cell Squish Index =  0.00000e+00 cell -1 on zone -1 (ID: 0 on partition: 0) at location (1.89538e-315, 1.88813e-315, 4.65375e-319)
+(Cell Squish ranges from 0 to 1, where values close to 1 correspond to low quality.)
+
+Maximum Aspect Ratio =  4.17548e+01 cell 641137 on zone 1 (ID: 363916 on partition: 0) at location ( 8.56528e-02,  1.59600e-02,  7.21373e-03)
+
+Minimum Expansion Ratio =  8.00000e-01 cell 793116 on zone 1 (ID: 936483 on partition: 0) at location ( 9.98377e-02, -7.84773e-03,  1.73839e-02)
+
+> /mesh/repair-improve/report-poor-elements
+
+Poor Mesh Element Statistics:
+ Identified    0 faces with too small area.
+ Identified    0 faces adjacent to negative volume cells.
+ Identified    0 faces adjacent to bad quality cells.
+ Identified    0 left handed faces on mesh interfaces.
+
+> /define/boundary-conditions/list-zones
+  id  name                       type                material              kind
+----  -------------------------  ------------------  --------------------  ----
+   1  fluid_domain               fluid               air                   cell
+   2  solid_domain               solid               aluminum              cell
+  32  interior_fluid             interior                                  face
+  50  channel_walls              wall                air                   face
+  48  coolant_inlet              velocity-inlet                            face
+  49  coolant_outlet             pressure-outlet                           face
+  33  interior_solid             interior                                  face
+  53  heater_base                wall                aluminum              face
+  52  solid_adiabatic            wall                aluminum              face
+  51  cht_coupled_wall           wall                air                   face
+   4  cht_coupled_wall-shadow    wall                aluminum              face
+
+> /report/surface-integrals/area cht_coupled_wall () no
+
+                            Area                [m^2]
+-------------------------------- --------------------
+                cht_coupled_wall             0.017952
+
+> /report/surface-integrals/area cht_coupled_wall-shadow () no
+
+                            Area                [m^2]
+-------------------------------- --------------------
+         cht_coupled_wall-shadow             0.017952
+
+> /file/stop-transcript
+Transcript Stop Time:  12:08:40, 28 Dec 2026
+Total Transcript Time: 0 Minute 27 Second.

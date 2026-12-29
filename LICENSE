@@ -205,6 +205,6 @@
 Copyright 2026 ZhongwenSHEN
 
 Scope note: This Apache License 2.0 applies solely to the public documentation,
-benchmarks, rendered images, and example JSON configuration templates in this
-repository. The proprietary PolyPrism meshing engine remains closed-source.
-See NOTICE for full details.
+benchmarks, rendered images, sample evaluation mesh (samples/), and example JSON
+configuration templates in this repository. The proprietary PolyPrism meshing
+engine remains closed-source. See NOTICE for full details.

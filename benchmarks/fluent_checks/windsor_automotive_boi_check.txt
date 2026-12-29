@@ -1,0 +1,151 @@
+# Sanitized verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for `samples/windsor_automotive_boi.msh.gz`.
+# Redacted fields: hostname, local filesystem paths, PIDs, license server path, and internal harness markers. All mesh check/quality/zone outputs are verbatim.
+
+Transcript Start Time:  13:01:26, 26 Dec 2026
+Current Directory: "<redacted>"
+
+Build Time: Nov 29 2021 12:13:18 EST  Build Id: 10213
+Executable Path: <redacted>/ansys_inc/v221/fluent/bin/fluent
+
+-------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.      PID         Vendor
+-------------------------------------------------------------------------------
+n0*   <redacted>       1/40  Linux-64  <redacted>  Intel(R) Xeon(R) E5-2680 v2
+host  <redacted>             Linux-64  <redacted>  Intel(R) Xeon(R) E5-2680 v2
+
+MPI Option Selected: intel
+Selected system interconnect: shared-memory
+-------------------------------------------------------------------------------
+
+Cortex Process ID: <redacted>
+License Server Path: <redacted>
+
+> /file/read-case "windsor_automotive_boi.msh.gz"
+WARNING: Rank:0 Machine <redacted> has 83 % of RAM filled with file buffer caches.
+This can cause potential performance issues. Please use -cflush flag to flush the cache.
+
+Reading "\"| gunzip -c \\\"windsor_automotive_boi.msh.gz\\\"\""...
+
+Buffering for file scan...
+
+  226309 nodes, binary.
+   62499 polyhedra cells, zone  1.
+  323414 polygonal interior faces, zone 32, binary.
+     257 polygonal velocity-inlet faces, zone 48, binary.
+     237 polygonal pressure-outlet faces, zone 49, binary.
+    6617 polygonal wall faces, zone 50, binary.
+    5563 polygonal wall faces, zone 51, binary.
+    1801 polygonal symmetry faces, zone 52, binary.
+
+Building...
+     mesh
+     materials,
+     interface,
+     domains,
+     zones,
+	farfield
+	ground
+	primary_wall
+	outlet
+	inlet
+	interior
+	fluid_domain
+     parallel,
+Done.
+
+> /mesh/check-verbosity
+Mesh check verbosity 0: no detailed progress output, basic failure messages
+           verbosity 1: provides details about performed checks, basic failure messages
+           verbosity 2: same as 1 but with details about failures, limited to 100 messages
+           verbosity 3: same as 2 but without limit
+3
+
+> /mesh/check
+
+ Domain Extents:
+   x-coordinate: min (m) = -2.500000e+00, max (m) = 6.500000e+00
+   y-coordinate: min (m) = -2.000000e+00, max (m) = 2.000000e+00
+   z-coordinate: min (m) = -1.387779e-17, max (m) = 2.000000e+00
+ Volume statistics:
+   minimum volume (m3): 9.967369e-11
+   maximum volume (m3): 5.273438e-02
+     total volume (m3): 7.189569e+01
+ Face area statistics:
+   minimum face area (m2): 2.837025e-08
+   maximum face area (m2): 1.586308e-01
+ Checking number of nodes per cell.
+ Checking number of faces per cell.
+ Checking thread pointers.
+ Checking number of cells per face.
+ Checking face cells.
+ Checking cell connectivity.
+ Checking bridge faces.
+ Checking right-handed cells.
+ Checking face handedness.
+ Checking face node order.
+ Checking boundary face orientation.
+ Checking closed cells.
+ Checking contact points.
+ Checking element type consistency.
+ Checking boundary types.
+ Checking face pairs.
+ Checking wall distance.
+ Checking for degenerate subtets.
+   23 degenerate subtets were found in the domain.
+   Enabling define/models/dpm/numerics/high-resolution-tracking/use-quad-face-centroid?
+   Enabling define/models/dpm/numerics/high-resolution-tracking/check-subtet-validity?
+ Checking node count.
+ Checking nosolve cell count.
+ Checking nosolve face count.
+ Checking face children.
+ Checking cell children.
+ Checking parent-child pointers (cell).
+ Checking parent-child pointers (face).
+ Checking angle between parent and child faces.
+ Checking junction nodes.
+ Checking thread consistency across compute nodes.
+ Checking thread layer counts.
+ Checking storage.
+Done.
+
+Note: Settings to improve the robustness of pathline and
+      particle tracking have been automatically enabled.
+
+Enabling define/models/dpm/numerics/high-resolution-tracking/use-quad-face-centroid?
+Enabling define/models/dpm/numerics/high-resolution-tracking/check-subtet-validity?
+
+> /mesh/quality
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  5.00351e-02 cell 31779 on zone 1 (ID: 21650 on partition: 0) at location ( 2.52133e-01,  1.44438e-01,  3.15708e-03)
+
+Maximum Cell Squish Index =  9.49965e-01 cell 31779 on zone 1 (ID: 21650 on partition: 0) at location ( 2.52133e-01,  1.44438e-01,  3.15708e-03)
+(Cell Squish ranges from 0 to 1, where values close to 1 correspond to low quality.)
+
+Maximum Aspect Ratio =  1.07180e+02 cell 46537 on zone 1 (ID: 42777 on partition: 0) at location ( 9.27359e-01,  2.67140e-01,  1.55240e-02)
+
+Minimum Expansion Ratio =  3.43138e-02 cell 42149 on zone 1 (ID: 42391 on partition: 0) at location ( 5.36917e-01,  1.37386e-02,  4.36966e-01)
+
+> /mesh/repair-improve/report-poor-elements
+
+Poor Mesh Element Statistics:
+ Identified    0 faces with too small area.
+ Identified    0 faces adjacent to negative volume cells.
+ Identified    0 faces adjacent to bad quality cells.
+ Identified    0 left handed faces on mesh interfaces.
+
+> /define/boundary-conditions/list-zones
+  id  name                       type                material              kind
+----  -------------------------  ------------------  --------------------  ----
+   1  fluid_domain               fluid               air                   cell
+  32  interior                   interior                                  face
+  48  inlet                      velocity-inlet                            face
+  49  outlet                     pressure-outlet                           face
+  50  primary_wall               wall                air                   face
+  51  ground                     wall                air                   face
+  52  farfield                   symmetry                                  face
+
+> /file/stop-transcript
+Transcript Stop Time:  13:01:33, 26 Dec 2026
+Total Transcript Time: 0 Minute 7 Second.

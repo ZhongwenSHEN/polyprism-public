@@ -10,6 +10,7 @@ showcase repository:
   - Markdown documentation (README.md, README_zh.md, docs/, benchmarks/)
   - Example JSON configuration templates (examples/)
   - Rendered showcase images and SVG vector diagrams (assets/)
+  - Sample evaluation mesh archive (samples/windsor_automotive_boi.msh.gz)
 
 2. Proprietary Engine (Closed Source)
 -------------------------------------
@@ -26,13 +27,14 @@ meshing engine or its source code through this repository.
 - Open CASCADE Technology (OCCT): PolyPrism's native geometry backend
   builds against Open CASCADE Technology (LGPL v2.1 with OCCT Exception).
   See https://dev.opencascade.org/ for OCCT licensing details.
-- Optional SDK Comparison Mode: Selected showcase renders explicitly
-  labeled "OCCT + Poly-Hexcore" (01 Cyclist, 02 5-Region Francis Turbine)
-  use PolyPrism's OCCT geometry pipeline paired with its optional SDK
-  tetrahedral/surface front-end before PolyPrism's own boundary-layer,
-  octree Hexcore, and dual polyhedral closure stages. All other renders
-  explicitly labeled "Full-Native Zero-Gmsh" run strictly on the
-  clean-room C++20/OCCT pipeline.
+- Optional SDK Front-End Mode: Selected showcase renders explicitly
+  labeled "OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual"
+  (01 Cyclist, 02 5-Region Francis Turbine) use PolyPrism's OCCT geometry
+  pipeline paired with an optional SDK tetrahedral/surface front-end
+  before PolyPrism's own boundary-layer, octree Hexcore, and dual
+  polyhedral closure stages. All other renders explicitly labeled
+  "Native C++20 / OCCT" run strictly on the independently developed
+  default backend with zero GPL/AGPL dependency.
 - Open-Source Geometry Benchmarks:
   - The 5-region Francis turbine and industrial centrifugal pump volute
     benchmark geometries were sourced from publicly available open CAD
