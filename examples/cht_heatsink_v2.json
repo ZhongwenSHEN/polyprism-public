@@ -1,0 +1,44 @@
+{
+  "schema": "project.v2",
+  "name": "conformal_cht_heatsink",
+  "cad": {
+    "path": "cad/conformal_cht_heatsink.stp",
+    "unit": "m"
+  },
+  "regions": [
+    {
+      "name": "fluid_channel",
+      "type": "fluid",
+      "core": "poly_hexcore",
+      "boundary_layers": {
+        "enabled": true,
+        "first_layer_height": 0.00008,
+        "growth_rate": 1.15,
+        "layers": 10
+      }
+    },
+    {
+      "name": "heatsink_solid",
+      "type": "solid",
+      "core": "poly_hexcore",
+      "boundary_layers": {
+        "enabled": false
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "fluid_solid_cht",
+      "type": "conformal",
+      "regions": ["fluid_channel", "heatsink_solid"]
+    }
+  ],
+  "sizing": {
+    "min_size": 0.0008,
+    "max_size": 0.006,
+    "growth_rate": 1.25
+  },
+  "export": {
+    "format": "binary"
+  }
+}

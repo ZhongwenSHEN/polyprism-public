@@ -1,0 +1,48 @@
+PolyPrism Public Showcase — Legal & Attribution Notice
+======================================================
+
+Copyright (c) 2026 ZhongwenSHEN.
+
+1. Scope of Apache-2.0 License
+------------------------------
+The Apache License, Version 2.0 applies ONLY to the contents of this public
+showcase repository:
+  - Markdown documentation (README.md, README_zh.md, docs/, benchmarks/)
+  - Example JSON configuration templates (examples/)
+  - Rendered showcase images and SVG vector diagrams (assets/)
+
+2. Proprietary Engine (Closed Source)
+-------------------------------------
+The PolyPrism C++20/OCCT meshing engine, Python orchestration layers,
+boundary-layer/hexcore/dual closure algorithms, and compiled binaries are
+NOT included in this repository and remain proprietary, closed-source
+software. All Rights Reserved.
+
+No license—express, implied, or by estoppel—is granted to the PolyPrism
+meshing engine or its source code through this repository.
+
+3. Third-Party Technology & Open Geometry Attribution
+-----------------------------------------------------
+- Open CASCADE Technology (OCCT): PolyPrism's native geometry backend
+  builds against Open CASCADE Technology (LGPL v2.1 with OCCT Exception).
+  See https://dev.opencascade.org/ for OCCT licensing details.
+- Optional SDK Comparison Mode: Selected showcase renders explicitly
+  labeled "OCCT + Poly-Hexcore" (01 Cyclist, 02 5-Region Francis Turbine)
+  use PolyPrism's OCCT geometry pipeline paired with its optional SDK
+  tetrahedral/surface front-end before PolyPrism's own boundary-layer,
+  octree Hexcore, and dual polyhedral closure stages. All other renders
+  explicitly labeled "Full-Native Zero-Gmsh" run strictly on the
+  clean-room C++20/OCCT pipeline.
+- Open-Source Geometry Benchmarks:
+  - The 5-region Francis turbine and industrial centrifugal pump volute
+    benchmark geometries were sourced from publicly available open CAD
+    models on SimScale.
+  - The Windsor body reference geometry follows the publicly documented
+    Windsor automotive bluff-body specification.
+  - The slotted two-element wing, 4-fin CHT heatsink, centrifugal pump
+    MRF, and butterfly valve showcase cases use self-built parametric
+    CAD models.
+- ANSYS Fluent: ANSYS Fluent is a trademark of ANSYS, Inc. Quality-check
+  and flow-validation results cited in this repository were obtained via
+  independent Fluent mesh checks and simulations for engineering
+  verification only.
