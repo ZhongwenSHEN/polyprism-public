@@ -24,7 +24,7 @@
 - **Native C++20 / OCCT Engine + Optional Dual-Backend Flexibility** — Independently developed on **Open CASCADE Technology (OCCT, LGPL v2.1 + Linking Exception)** and **C++20** with zero GPL/AGPL dependency in default native mode across surface meshing, boundary layers, 2:1 octree Hexcore, constrained Delaunay tetrahedralization (CDT), and dual polyhedral closure. An optional SDK front-end mode remains available for comparison and selected complex multi-region cases.
 - **External Industrial STEP Evaluation** — Across **31 unseen external industrial STEP models**, the default native backend passed **23 / 31 (74.2%)** end-to-end, compared with **22 / 31 (71.0%)** for the historical legacy SDK reference union (failure taxonomy in [benchmarks/BENCHMARKS.md](benchmarks/BENCHMARKS.md#5-external-industrial-step-test-results--failure-taxonomy)).
 - **Compact CSR Face-Connectivity Storage (`PackedFaces`)** — Immutable `int64` CSR face connectivity (`pack()` **~295 ns O(1) zero-copy** median), reducing **13.39M-face** readback peak RSS by **51.1%** (`4,935.7 → 2,412.2 MiB`) and 1.48M-cell CHT cold-build RSS by **39.1%** (`2,413.6 → 1,469.4 MiB`).
-- **Zero-Dependency Fluent XF Binary & Gzip Export** — Optional `--format binary` (`3010`/`2013` IEEE-754) and deterministic `--format binary_gz` (`.msh.gz`) reduce 2.5M-cell mesh file sizes by **72.5%–78.2%** (`972.88 → 211.82 MiB`) with up to **20.7×** faster export and **8.49×** faster readback. Default remains standard `ascii`.
+- **Zero-Dependency Fluent XF Binary & Gzip Export** — Relative to default `ascii`, explicit `--format binary` (`3010`/`2013` IEEE-754) achieves up to **20.7×** faster export (5-region Francis turbine) and **8.49×** faster readback (72-fin CHT), while deterministic `--format binary_gz` (`.msh.gz`) reduces 2.5M-cell mesh file sizes by **72.5%–78.2%** (`972.88 → 211.82 MiB` on 72-fin CHT). Default remains standard `ascii`.
 - **Deterministic OpenMP Scaling** — Stage 1 (per-CAD-face parallel) and Stages 2–5 / export share `POLYPRISM_CPP_THREADS=N` with strict OS `Threads == 1` default and **byte-identical SHA-256** across `1 / 2 / 4 / 8` threads. Same-revision `1→8` thread scaling reaches **1.43×–1.77×** on 253K–2.47M-cell meshes (`1.03×–1.16×` on smaller 23K–62K-cell meshes).
 - **Automated Regression & Independent Fluent Checks** — **973 passed** automated regression tests (`0` failed, `0` skipped) and ANSYS Fluent `3ddp -t1` **`0/0/0/0`** `report-poor-elements` checks (zero small-area faces, negative volumes, bad-quality faces, or left-handed interface faces).
 
@@ -60,7 +60,7 @@ All 8 renders below are direct **VTK crinkle-clip cutaways** (`2560×1440` super
 
 ![5-Region Francis Turbine All-Poly-Hexcore MRF](assets/02_francis_turbine_5region_mrf.png)
 
-*2,719,385 cells · 14.09M faces · All 5 regions Hexcore (0% tet) (`casing`, `fixed_vanes`, `unfixed_vanes`, `runner`, `draft`) · 36,741 Hexcore · `4/4` MRF interfaces · `OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual` · Geometry sourced from open CAD on SimScale.*
+*2,719,385 cells · 14.09M faces · All 5 regions (`casing`, `fixed_vanes`, `unfixed_vanes`, `runner`, `draft`) use Poly-Hexcore hybrid meshing with 36,741 Hexcore cells and 0% final tetrahedra · `4/4` MRF interfaces · `OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual` · Geometry sourced from open CAD on SimScale.*
 
 ### High-Density Conformal Conjugate Heat Transfer (72-Fin Electronics Heatsink)
 
@@ -177,7 +177,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details on each stage,
 | Case | Backend | Cells | Highlight Metric | Fluent Check |
 |---|---|---:|---|---|
 | **Cyclist Aerodynamics** (2-level BOI) | `OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual` | 954,689 | `81.5%` Hex vol; 0% tet; native 8-core RSS **-41.7%** *(1.29M native run)* | `0/0/0/0` |
-| **5-Region Francis Turbine** *(SimScale)* | `OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual` | 2,719,385 | All 5 regions 0% tet; `4/4` MRF *(export bench: 2.50M native runner-Hexcore, **-72.5%** gzip)* | `0/0/0/0` |
+| **5-Region Francis Turbine** *(SimScale)* | `OCCT + Optional SDK Front-End + PolyPrism Hexcore/Dual` | 2,719,385 | All 5 regions Poly-Hexcore hybrid (`36,741` Hexcore, 0% final tet); `4/4` MRF *(export bench: 2.50M native runner-Hexcore, **-72.5%** gzip)* | `0/0/0/0` |
 | **72-Fin 3-Region CHT** | `Native C++20 / OCCT` | 2,469,723 | `binary_gz` **-78.2%** (`972.88 → 211.82 MiB`); readback RSS **-51.1%** | `0/0/0/0` |
 | **Industrial Centrifugal Pump** *(SimScale)* | `Native C++20 / OCCT` | 608,764 | `31,747` Hexcore + `515K` poly (**0.00% tet**) | `0/0/0/0` |
 | **Industrial Fan Impeller** | `Native C++20 / OCCT` | 253,429 | `1→8` threads: `487.19 → 340.72 s` (**1.43×**); 8-core CPU `206.9%` | `0/0/0/0` |
