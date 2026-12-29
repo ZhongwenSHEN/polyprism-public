@@ -1,4 +1,4 @@
-# Sanitized verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for the 4-fin conformal CHT heatsink standard benchmark mesh (`1,479,072` cells).
+# Verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for the 4-fin conformal CHT heatsink standard benchmark mesh (`1,479,072` cells).
 # Redacted fields: hostname, local filesystem paths, PIDs, license server path, and internal harness markers. All mesh check/quality/zone outputs are verbatim.
 
 Transcript Start Time:  12:08:12, 28 Dec 2026

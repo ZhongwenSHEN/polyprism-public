@@ -15,7 +15,7 @@
 
 </div>
 
-> **Public Technical Showcase** — This repository publishes **PolyPrism's** architecture overview, engineering benchmarks, a downloadable evaluation mesh (`.msh.gz`), sanitized Fluent native check logs, 2.5K 3D cutaway renders, native SVG 2D cross-sections, Fluent flow-validation figures, and sanitized configuration templates. The core C++20/OCCT meshing engine remains closed-source (see [NOTICE](NOTICE)).
+> **Public Technical Showcase** — This repository publishes **PolyPrism's** architecture overview, engineering benchmarks, a downloadable evaluation mesh (`.msh.gz`), Fluent native check logs, 2.5K 3D cutaway renders, native SVG 2D cross-sections, Fluent flow-validation figures, and example configuration templates. The core C++20/OCCT meshing engine remains closed-source (see [NOTICE](NOTICE)).
 
 ---
 
@@ -36,7 +36,7 @@ No source code is required to independently inspect PolyPrism's mesh topology an
 
 - **Downloadable Mesh**: [`samples/windsor_automotive_boi.msh.gz`](samples/windsor_automotive_boi.msh.gz) (`6.87 MiB`, SHA-256 `e0cd637ed73f1094b9bcf252c4f2762c8b2ca6990c5bfa83bc2d8df370b07f37`) — `62,499` cells (`17,721` Hexcore + `17,803` prism BL + `26,975` poly transition, `0%` tet), generated strictly by the default **Native C++20 / OCCT** backend.
 - **Verification Instructions**: [`samples/README.md`](samples/README.md) (copy-paste `fluent 3ddp -g -t1` commands).
-- **Verbatim Sanitized Fluent Logs**: [`benchmarks/fluent_checks/windsor_automotive_boi_check.txt`](benchmarks/fluent_checks/windsor_automotive_boi_check.txt) · [`benchmarks/fluent_checks/cht_4fin_heatsink_check.txt`](benchmarks/fluent_checks/cht_4fin_heatsink_check.txt).
+- **Fluent Native Check Logs**: [`benchmarks/fluent_checks/windsor_automotive_boi_check.txt`](benchmarks/fluent_checks/windsor_automotive_boi_check.txt) · [`benchmarks/fluent_checks/cht_4fin_heatsink_check.txt`](benchmarks/fluent_checks/cht_4fin_heatsink_check.txt).
 
 ![Windsor Automotive Body OQ Distribution](assets/15_windsor_oq_distribution.svg)
 
@@ -210,7 +210,7 @@ python -m polyprism improve out_gz/model.msh.gz --project project.json \
   --out out_imp/improved.msh --format binary --target-min-oq 0.15
 ```
 
-Sanitized template configurations are available under [`examples/`](examples/):
+Example configuration templates are available under [`examples/`](examples/):
 - [`examples/windsor_boi_v1.json`](examples/windsor_boi_v1.json)
 - [`examples/cht_heatsink_v2.json`](examples/cht_heatsink_v2.json)
 - [`examples/periodic_sector_v1.json`](examples/periodic_sector_v1.json)

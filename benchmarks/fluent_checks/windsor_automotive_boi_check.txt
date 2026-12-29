@@ -1,4 +1,4 @@
-# Sanitized verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for `samples/windsor_automotive_boi.msh.gz`.
+# Verbatim ANSYS Fluent 2022 R1 `3ddp -t1` transcript for `samples/windsor_automotive_boi.msh.gz`.
 # Redacted fields: hostname, local filesystem paths, PIDs, license server path, and internal harness markers. All mesh check/quality/zone outputs are verbatim.
 
 Transcript Start Time:  13:01:26, 26 Dec 2026

@@ -15,7 +15,7 @@
 
 </div>
 
-> **公开技术展示仓库** — 本仓库展示 **PolyPrism** 的整体架构、工程实测基准、可直接下载导入 Fluent 检验的样例网格（`.msh.gz`）、脱敏 Fluent 原生检查日志、2.5K 3D 剖切渲染图、原生 SVG 2D 矢量剖面、Fluent 流场验证图以及脱敏配置模板。核心 C++20/OCCT 网格内核保持闭源（详见 [NOTICE](NOTICE)）。
+> **公开技术展示仓库** — 本仓库展示 **PolyPrism** 的整体架构、工程实测基准、可直接下载导入 Fluent 检验的样例网格（`.msh.gz`）、Fluent 原生检查日志、2.5K 3D 剖切渲染图、原生 SVG 2D 矢量剖面、Fluent 流场验证图以及示例配置模板。核心 C++20/OCCT 网格内核保持闭源（详见 [NOTICE](NOTICE)）。
 
 ---
 
@@ -36,7 +36,7 @@
 
 - **可下载样例网格**：[`samples/windsor_automotive_boi.msh.gz`](samples/windsor_automotive_boi.msh.gz)（`6.87 MiB`，SHA-256 `e0cd637ed73f1094b9bcf252c4f2762c8b2ca6990c5bfa83bc2d8df370b07f37`）— `62,499` 单元（`17,721` Hexcore + `17,803` 棱柱 BL + `26,975` 多面体过渡，`0%` 四面体），完全由默认 **自研 C++20 / OCCT** 后端生成。
 - **Fluent 复核步骤**：[`samples/README.md`](samples/README.md)（含可直接复制执行的 `fluent 3ddp -g -t1` 命令）。
-- **脱敏 Fluent 原始检查日志**：[`benchmarks/fluent_checks/windsor_automotive_boi_check.txt`](benchmarks/fluent_checks/windsor_automotive_boi_check.txt) · [`benchmarks/fluent_checks/cht_4fin_heatsink_check.txt`](benchmarks/fluent_checks/cht_4fin_heatsink_check.txt)。
+- **Fluent 原生检查日志**：[`benchmarks/fluent_checks/windsor_automotive_boi_check.txt`](benchmarks/fluent_checks/windsor_automotive_boi_check.txt) · [`benchmarks/fluent_checks/cht_4fin_heatsink_check.txt`](benchmarks/fluent_checks/cht_4fin_heatsink_check.txt)。
 
 ![Windsor Automotive Body OQ Distribution](assets/15_windsor_oq_distribution.svg)
 
@@ -210,7 +210,7 @@ python -m polyprism improve out_gz/model.msh.gz --project project.json \
   --out out_imp/improved.msh --format binary --target-min-oq 0.15
 ```
 
-脱敏配置模板位于 [`examples/`](examples/)：
+示例配置模板位于 [`examples/`](examples/)：
 - [`examples/windsor_boi_v1.json`](examples/windsor_boi_v1.json)
 - [`examples/cht_heatsink_v2.json`](examples/cht_heatsink_v2.json)
 - [`examples/periodic_sector_v1.json`](examples/periodic_sector_v1.json)
